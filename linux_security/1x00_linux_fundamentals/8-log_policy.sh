@@ -1,10 +1,9 @@
 #!/bin/bash
 mkdir -p "$1"
-chown s+ root:"$2"
+chown root:$2 "$1"
 chmod 2750 "$1"
-
 cat <<EOF > /etc/logrotate.d/app
-$LOG_DIR/*.log {
+$1/*.log {
     daily
     rotate 7
     missingok
@@ -13,4 +12,3 @@ $LOG_DIR/*.log {
     create 0640 root $2
 }
 EOF
-
