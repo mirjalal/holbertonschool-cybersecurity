@@ -1,13 +1,7 @@
 #!/bin/bash
-#!/usr/bin/env bash
-set -e
-
-LOG_DIR="${1:-/var/log/app}"
-LOG_GROUP="${2:-www-data}"
-
-mkdir -p "$LOG_DIR"
-chown root:"$LOG_GROUP" "$LOG_DIR"
-chmod 2750 "$LOG_DIR"
+mkdir -p "$1"
+chown root:"$2" "$1"
+chmod 2750 "$1"
 
 cat <<EOF > /etc/logrotate.d/app
 $LOG_DIR/*.log {
@@ -16,7 +10,7 @@ $LOG_DIR/*.log {
     missingok
     notifempty
     compress
-    create 0640 root $LOG_GROUP
+    create 0640 root $2
 }
 EOF
 
