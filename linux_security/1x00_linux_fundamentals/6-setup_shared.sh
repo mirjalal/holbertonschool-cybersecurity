@@ -1,2 +1,2 @@
 #!/bin/bash
-mkdir -m 3776 -p "$1" && sudo chown student:"$2" "$1"
+mkdir -p "$1" && chown root:"$2" "$1" && chmod 3770 "$1"
